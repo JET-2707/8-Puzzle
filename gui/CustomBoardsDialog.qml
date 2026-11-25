@@ -8,6 +8,7 @@ Rectangle {
     visible: false
     radius: 12
     color: "#1E1E2E"
+    width: (parent) ? parent.width * 0.5 : 360
     border.width: 1
     border.color: "#45475A"
     z: 20
@@ -90,7 +91,7 @@ Rectangle {
         Item {
             id: boards_row
             width: parent.width
-            height: 156
+            height: mini_board_size + 22
 
             readonly property real mini_board_size: Math.min(156, (width - 16) / 2)
 
@@ -257,9 +258,8 @@ Rectangle {
 
         Button {
             id: confirm_btn
-            // width: parent.width
             anchors.horizontalCenter: parent.horizontalCenter
-            width: 300
+            width: Math.min(300, parent.width)
             height: 36
             text: "Confirm and solve"
 

@@ -75,9 +75,10 @@ Window {
             id: custom_panel
             anchors.top: top_bar.bottom
             anchors.topMargin: 10
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: 295
+            anchors.horizontalCenter: parent.horizontalCenter
+            // anchors.left: parent.left
+            // anchors.right: parent.right
+            height: 320
             status_text: puzzle_controller.status_message
             is_valid_status: puzzle_controller.is_solvable
 
