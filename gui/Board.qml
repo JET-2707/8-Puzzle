@@ -43,7 +43,7 @@ Item {
                     readonly property var current_list: (board_root.tile_values) ? board_root.tile_values : []
                     readonly property string tile_label: (index < current_list.length) ? String(current_list[index]) : ""
                     readonly property bool is_empty: tile_label === "" || tile_label === "0"
-                    readonly property bool is_hint: (!board_root.is_solved && !board_root.interactive_tiles && index === board_root.next_tile_index)
+                    readonly property bool is_hint: (!board_root.is_solved && board_root.next_tile_index >= 0 && index === board_root.next_tile_index)
 
                     color: (is_empty) ? "transparent" : ((tile_mouse.containsMouse && board_root.interactive_tiles && !board_root.is_solved) ? "#45475A" : ((is_hint) ? "#45475A" : "#313244"))
                     border.width: (is_empty) ? 0 : ((is_hint) ? 2 : 1)

@@ -19,6 +19,19 @@ PuzzleController::PuzzleController(QObject *parent) : QObject(parent){
     generateAndSolve(0);
 }
 
+int PuzzleController::getRemainingClues() const {
+    if(!getIsManualMode()){ return 0; }
+    return manual_mode.getGame().getRemainingClues();
+}
+
+void PuzzleController::requestClue(){
+    if(!getIsManualMode()){ return; }
+    if(manual_mode.hint()){
+        refreshManualStatus();
+        emit stateChanged();
+    }
+}
+
 void PuzzleController::syncTimerStatus(){
     if(!getIsManualMode()){ manual_timer.stop(); return; }
 

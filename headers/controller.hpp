@@ -34,6 +34,7 @@ class PuzzleController : public QObject {
         Q_PROPERTY(QVariantList best_scores READ getBestScores NOTIFY stateChanged)
         Q_PROPERTY(bool has_timer READ getHasTimer NOTIFY stateChanged)
         Q_PROPERTY(QString remaining_time_txt READ getRemainingTimeTxt NOTIFY stateChanged)
+        Q_PROPERTY(int remaining_clues READ getRemainingClues NOTIFY stateChanged)
     private:
         QString active_mode = QStringLiteral("smart");
         SmartMode smart_mode;
@@ -67,6 +68,7 @@ class PuzzleController : public QObject {
         QVariantList getBestScores() const;
         bool getHasTimer() const;
         QString getRemainingTimeTxt() const;
+        int getRemainingClues() const;
 
         Q_INVOKABLE void setMode(const QString &mode_name);
         Q_INVOKABLE void generateAndSolve(int difficulty_index);
@@ -75,6 +77,7 @@ class PuzzleController : public QObject {
         Q_INVOKABLE void previousStep();
         Q_INVOKABLE void restartSteps();
         Q_INVOKABLE bool clickTile(int tile_index);
+        Q_INVOKABLE void requestClue();
     signals:
         void stateChanged();
 };

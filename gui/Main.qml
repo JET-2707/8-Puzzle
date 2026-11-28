@@ -34,6 +34,7 @@ Window {
             has_timer: puzzle_controller.has_timer
             remaining_time_txt: puzzle_controller.remaining_time_txt
             status_message: puzzle_controller.status_message
+            remaining_clues: puzzle_controller.remaining_clues
 
             onModeSelected: function(mode_name){
                 custom_panel.visible = false
@@ -53,6 +54,7 @@ Window {
                 if(puzzle_controller.is_manual_mode){ scores_menu.scores_menu_open = !scores_menu.scores_menu_open }
             }
             onQuitRequested: function(){ Qt.quit() }
+            onClueRequested: function(){ puzzle_controller.requestClue() }
         }
 
         Board {

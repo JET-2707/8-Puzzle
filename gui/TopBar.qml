@@ -15,6 +15,7 @@ Item {
     property string status_message: ""
     property bool has_timer: false
     property string remaining_time_txt: ""
+    property int remaining_clues: 0
 
     readonly property int mode_index: top_bar_root.is_manual_mode ? 1 : 0
 
@@ -24,6 +25,7 @@ Item {
     signal customConfigRequested()
     signal scoresMenuRequested()
     signal quitRequested()
+    signal clueRequested()
 
     Column {
         id: top_column
@@ -312,6 +314,37 @@ Item {
             id: status_row
             width: parent.width
             height: 22
+
+            Button {
+                id: clue_btn
+                visible: top_bar_root.is_manual_mode
+                enabled: !top_bar_root.is_solved && top_bar_root.remaining_clues > 0
+                anchors.right: status_label.left
+                anchors.rightMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                height: 24
+                width: 74
+                text: "Clue (" + top_bar_root.remaining_clues + ")"
+                onClicked: top_bar_root.clueRequested()
+
+                contentItem: Text {
+                    text: clue_btn.text
+                    font.pixelSize: 12
+                    font.bold: true
+                    color: (clue_btn.enabled) ? "#CDD6F4" : "#6C7086"
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+
+                background: Rectangle {
+                    radius: 8
+                    color: (!clue_btn.enabled) ? "#313244" : ((clue_btn.down) ? "#6E27C5" : ((clue_btn.hovered) ? "#A66BFF" : "#8839EF"))
+                    border.color: (clue_btn.enabled) ? "#A66BFF" : "transparent"
+                    Behavior on color { ColorAnimation { duration: 120 } }
+                }
+
+                HoverHandler { cursorShape: (clue_btn.enabled) ? Qt.PointingHandCursor : Qt.ArrowCursor }
+            }
 
             Text {
                 id: step_label
