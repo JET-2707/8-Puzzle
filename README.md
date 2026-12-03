@@ -43,13 +43,13 @@ cd 8-Puzzle
 
 To compile the project is needed:
 
-- Qt 6, and the modules:
- - Qt Quick
- - Qt QML
- - Qt Quick Controls
-- CMake 
-- Make
-- A C++ compatible compiler(GCC, Clang or MSVC).
+* Qt 6, and the modules:
+* Qt Quick
+* Qt QML
+* Qt Quick Controls
+* CMake
+* Make
+* A C++ compatible compiler(GCC, Clang or MSVC).
 
 ### Linux:
 
@@ -61,6 +61,15 @@ On Fedora, for example:
 sudo dnf install cmake make gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel
 ```
 
+### Windows:
+
+Install Qt with the [Qt Online Installer](https://www.qt.io/download-qt-installer-oss) (a free Qt account is needed to sign in). Choose **Custom Installation** and select only:
+
+- **Qt for Development → Qt → Qt 6.12.1 → MinGW 15.1.0 64-bit** (the kit).
+- <exact place where you found them>: **MinGW 15.1.0 64-bit** (the compiler), **CMake** and **Ninja**.
+
+On Windows, Ninja is used instead of Make.
+
 # Build
 
 From the project root directory, run:
@@ -69,6 +78,24 @@ From the project root directory, run:
 cmake -S . -B build
 cmake --build build
 ```
+
+### Windows:
+
+Open PowerShell and put the Qt tools first in `PATH` (only for that window):
+
+```powershell
+$env:PATH = "C:\Qt\Tools\mingw1510_64\bin;C:\Qt\Tools\Ninja;C:\Qt\Tools\CMake_64\bin;C:\Qt\6.12.1\mingw_64\bin;" + $env:PATH
+```
+
+From the project root (the folder that contains `CMakeLists.txt`):
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:\Qt\6.12.1\mingw_64
+cmake --build build
+windeployqt --qmldir gui build\puzzleApp.exe
+```
+
+`windeployqt` copies the Qt libraries next to the executable, so it only needs to be run once after a clean build.
 
 # Run
 
@@ -80,11 +107,22 @@ Once compiled, run the application using:
 ./build/puzzleApp
 ```
 
+### Windows:
+
+Open `build\puzzleApp.exe` with a double click, or from PowerShell:
+
+```powershell
+.\build\puzzleApp.exe
+```
+
+The scores are saved in `data.bin` in the folder the game is launched from (`build` when opened with a double click). Launch the game always in the same way to keep your scores.
+
 # Technologies Used
 
-- C++ programming language.
-- QML.
-- Qt.
-- CMake.
-- Make.
-- Git and GitHub.
+* C++ programming language.
+* QML.
+* Qt.
+* CMake.
+* Make.
+* Git and GitHub.
+
