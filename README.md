@@ -26,6 +26,7 @@
 │   ├── CustomBoardsDialog.qml
 │   ├── ScoresMenu.qml
 │   └── Board.qml
+├── CMakeLists.txt
 └── README.md
 ```
 
@@ -37,19 +38,19 @@ git clone https://github.com/JET-2707/8-Puzzle.git
 cd 8-Puzzle
 ```
 
-# Compile
-
-## Requirements
+# Requirements
 
 To compile the project is needed:
 
 * Qt 6, and the modules:
-* Qt Quick
-* Qt QML
-* Qt Quick Controls
+  - Qt Quick
+  - Qt QML
+  - Qt Quick Controls
 * CMake
 * Make
 * A C++ compatible compiler(GCC, Clang or MSVC).
+
+# Compile
 
 ### Linux:
 
@@ -71,6 +72,8 @@ Install Qt with the [Qt Online Installer](https://www.qt.io/download-qt-installe
 On Windows, Ninja is used instead of Make.
 
 # Build
+
+### Linux:
 
 From the project root directory, run:
 
@@ -115,7 +118,8 @@ Open `build\puzzleApp.exe` with a double click, or from PowerShell:
 .\build\puzzleApp.exe
 ```
 
-The scores are saved in `data.bin` in the folder the game is launched from (`build` when opened with a double click). Launch the game always in the same way to keep your scores.
+
+> **Note:** The scores are saved in `data.bin` in the folder the game is launched from (`build` when opened with a double click). Launch the game always in the same way to keep your scores.
 
 # Technologies Used
 
